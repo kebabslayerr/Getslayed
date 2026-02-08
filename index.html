@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SYSTEM_ACCESS_TERMINAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #050000;
+            color: #ff3333;
+            font-family: 'Fira Code', monospace;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            touch-action: none;
+        }
+
+        .terminal-container {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            box-sizing: border-box;
+            background: radial-gradient(circle, #1a0000 0%, #050000 100%);
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            font-size: 0.85rem;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 0.2s forwards;
+            word-break: break-all;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #ff3333;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #660000, #ff0000);
+            transition: width 0.1s;
+        }
+
+        #final-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            pointer-events: auto;
+        }
+
+        .kebab-spinner {
+            font-size: 5rem;
+            animation: spin 3s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .title-font {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .btn-shadow {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* High-priority button styling */
+        .interactive-btn {
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 10001;
+        }
+
+        .discord-blurple {
+            background-color: #5865F2;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-terminal" class="terminal-container">
+        <div class="mb-4 border-b border-red-900 pb-2 flex justify-between items-center">
+            <span class="font-bold text-xs tracking-widest text-red-700">KEBAB_SLAYER_OS v4.2.0</span>
+            <span class="text-[10px] opacity-50">STATUS: SCANNING_MEAT</span>
+        </div>
+        
+        <div id="log-window" class="flex-grow overflow-y-auto mb-4">
+            <!-- Logs will appear here -->
+        </div>
+
+        <div id="input-area" class="mt-auto pb-4">
+            <div id="progress-container" class="hidden w-full h-3 bg-red-950 rounded-full overflow-hidden mb-4 border border-red-800">
+                <div id="bar" class="progress-bar"></div>
+            </div>
+            <div class="flex items-center text-sm md:text-base">
+                <span class="mr-2 text-red-500 font-bold">></span>
+                <span id="typing-text"></span>
+                <span class="cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- The "Gotcha" Screen -->
+    <div id="final-screen">
+        <div class="w-full max-w-sm p-6 bg-red-700 text-white rounded-lg shadow-[0_0_40px_rgba(255,0,0,0.6)] border-2 border-white mb-6">
+             <h1 class="text-5xl font-black mb-2 title-font tracking-tighter">SLAYED!</h1>
+             <p class="text-xs font-bold uppercase tracking-[0.2em] opacity-90">Caught by KebabSlayer</p>
+        </div>
+        
+        <div class="kebab-spinner">🥙</div>
+        
+        <div class="text-red-500 font-bold text-sm md:text-base px-4 mb-8 leading-relaxed uppercase tracking-widest">
+            YOUR KEBAB LEVELS: 100%<br>
+            <span class="text-xs opacity-80">(EXTRA ONIONS DETECTED)</span>
+        </div>
+
+        <!-- Join Discord Button -->
+        <a href="https://discord.gg/mVn8SgY6sw" target="_blank" class="interactive-btn w-full max-w-[280px] mb-4 px-8 py-4 discord-blurple text-white font-black rounded-xl uppercase tracking-[0.15em] flex items-center justify-center gap-3 transition-all transform active:scale-95 btn-shadow border-b-4 border-black/20 hover:brightness-110">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.23 10.23 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            JOIN THE SLAYERS
+        </a>
+
+        <!-- Exit/Restart Button -->
+        <button id="exit-button" class="interactive-btn w-full max-w-[280px] px-8 py-3 bg-zinc-800 text-zinc-400 font-bold rounded-xl uppercase tracking-widest hover:text-white transition-all transform active:scale-95 text-xs">
+            RESTART TERMINAL
+        </button>
+    </div>
+
+    <script>
+        const logs = [
+            "[OK] Initializing KebabSlayer Protocol...",
+            "[OK] Loading Skewer Drivers...",
+            "[WARN] High garlic levels detected...",
+            "[INFO] Connecting to Global Doner Network...",
+            "[OK] Tunneling through Pita Firewall...",
+            "[INFO] Scanning local meat supply...",
+            "[CRITICAL] No Chili Sauce found!",
+            "[OK] Resolving Meat.dll...",
+            "[INFO] Bypassing Onion security...",
+            "[OK] Accessing Secret Spice Vault...",
+            "[HACK] Brute forcing Kebab password...",
+            "[HACK] Password: 'extra_tahini_123'",
+            "[INFO] Downloading appetite data...",
+            "[OK] Compiling Lamb.exe...",
+            "[INFO] Slicing main directory...",
+            "[DANGER] MEAT OVERLOAD DETECTED!",
+            "---------------------------------------",
+            "PREPARING FINAL EXECUTION..."
+        ];
+
+        const logWindow = document.getElementById('log-window');
+        const typingText = document.getElementById('typing-text');
+        const bar = document.getElementById('bar');
+        const progressContainer = document.getElementById('progress-container');
+        const finalScreen = document.getElementById('final-screen');
+        const exitBtn = document.getElementById('exit-button');
+
+        let logIndex = 0;
+
+        function addLog() {
+            if (logIndex < logs.length) {
+                const div = document.createElement('div');
+                div.className = 'log-entry';
+                div.textContent = logs[logIndex];
+                
+                if (logs[logIndex].includes('[OK]')) div.style.color = '#4ade80';
+                if (logs[logIndex].includes('[WARN]')) div.style.color = '#facc15';
+                if (logs[logIndex].includes('[CRITICAL]') || logs[logIndex].includes('[DANGER]')) div.style.color = '#ef4444';
+
+                logWindow.appendChild(div);
+                logWindow.scrollTop = logWindow.scrollHeight;
+                logIndex++;
+                
+                setTimeout(addLog, Math.random() * 200 + 50);
+            } else {
+                startProgressBar();
+            }
+        }
+
+        function startProgressBar() {
+            progressContainer.classList.remove('hidden');
+            let width = 0;
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    setTimeout(showFinal, 600);
+                } else {
+                    width += Math.random() * 6;
+                    if (width > 100) width = 100;
+                    bar.style.width = width + '%';
+                }
+            }, 50);
+        }
+
+        function showFinal() {
+            finalScreen.style.display = 'flex';
+        }
+
+        const handleRestart = (e) => {
+            if (e) e.preventDefault();
+            finalScreen.style.display = 'none';
+            logWindow.innerHTML = '';
+            logIndex = 0;
+            typingText.textContent = '';
+            progressContainer.classList.add('hidden');
+            bar.style.width = '0%';
+            startTerminalSequence();
+        };
+
+        exitBtn.addEventListener('click', handleRestart);
+        exitBtn.addEventListener('touchstart', handleRestart);
+
+        function startTerminalSequence() {
+            const welcomeMsg = "SSH CONNECT kebabslayer@meat-market...";
+            let charIndex = 0;
+            
+            function typeWelcome() {
+                if (charIndex < welcomeMsg.length) {
+                    typingText.textContent += welcomeMsg[charIndex];
+                    charIndex++;
+                    setTimeout(typeWelcome, 40);
+                } else {
+                    setTimeout(addLog, 600);
+                }
+            }
+            typeWelcome();
+        }
+
+        window.onload = startTerminalSequence;
+    </script>
+</body>
+</html>
+
